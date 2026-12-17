@@ -6,14 +6,12 @@
 /*   By: hevieira <hevieira@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:24:16 by hevieira          #+#    #+#             */
-/*   Updated: 2026/12/09 13:37:20 by hevieira         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:27:33 by hevieira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-/* Sets stop and prints the burnout (if any) under the same lock,
-   so "burned out" is always the last line. burned_id 0 = no burnout. */
 static void	end_simulation(t_sim *s, int burned_id)
 {
 	pthread_mutex_lock(&s->print_lock);
@@ -23,8 +21,6 @@ static void	end_simulation(t_sim *s, int burned_id)
 	pthread_mutex_unlock(&s->print_lock);
 }
 
-/* Returns 1 if coder c burned out. Sets *all_done to 0 if c needs
-   more compiles. */
 static int	check_coder(t_sim *s, t_coder *c, int *all_done)
 {
 	long	last;

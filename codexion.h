@@ -6,7 +6,7 @@
 /*   By: hevieira <hevieira@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:23:55 by hevieira          #+#    #+#             */
-/*   Updated: 2026/12/09 13:25:16 by hevieira         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:26:45 by hevieira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,6 @@ typedef struct s_coder
 	struct s_sim	*sim;
 }	t_coder;
 
-/* lock: dongles, queues, tickets, last_compile, compiles.
-   print_lock: output and stop. */
 typedef struct s_sim
 {
 	long			n;
@@ -70,26 +68,15 @@ typedef struct s_sim
 	t_dongle		*dongles;
 }	t_sim;
 
-/* init.c */
 int		parse_args(t_sim *s, int argc, char **argv);
 int		init_sim(t_sim *s);
-
-/* coder.c */
 void	*coder_routine(void *arg);
-
-/* dongle.c */
 int		take_dongles(t_coder *c);
-
-/* heap.c */
 int		has_priority(t_request a, t_request b);
 void	heap_push(t_dongle *d, t_request req);
 void	heap_pop(t_dongle *d);
 void	heap_remove(t_dongle *d, int id);
-
-/* monitor.c */
 void	*monitor_routine(void *arg);
-
-/* utils.c */
 long	now_ms(void);
 int		is_stopped(t_sim *s);
 void	sleep_ms(t_sim *s, long ms);

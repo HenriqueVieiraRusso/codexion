@@ -149,10 +149,4 @@ every thread receives through a pointer.
 
 ### Use of AI
 
-<!-- Describe honestly how you used AI. Example: -->
-AI (Claude) was used to:
-- explain the subject and the evaluation sheet, and compare different designs;
-- write a first version of the code, which I then read, tested and
-  understood line by line (parsing, heap, arbitration, monitor);
-- write a test script that checks the logs (last line, dongle lines,
-  cooldown gaps) and run valgrind / helgrind / drd / ThreadSanitizer.
+- AI was used in this project to creat the skeleton of the read.me and to better understanding of how mutex, 

@@ -6,14 +6,12 @@
 /*   By: hevieira <hevieira@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:23:59 by hevieira          #+#    #+#             */
-/*   Updated: 2026/12/09 13:37:29 by hevieira         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:26:54 by hevieira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-/* fifo: deadline is 0 for everyone, so only the ticket counts.
-   edf: deadline = last compile start + time_to_burnout. */
 static t_request	new_request(t_coder *c)
 {
 	t_request	req;
@@ -26,14 +24,11 @@ static t_request	new_request(t_coder *c)
 	return (req);
 }
 
-/* Free = nobody holds it and its cooldown is over. */
 static int	is_free(t_dongle *d, long now)
 {
 	return (!d->taken && now >= d->free_at);
 }
 
-/* The coder at the top of d's queue goes first, but it only blocks me
-   if it can take both of its dongles right now. */
 static int	blocked_on(t_coder *c, t_dongle *d, long now)
 {
 	t_coder	*top;
@@ -54,8 +49,6 @@ static int	can_take(t_coder *c)
 	return (!blocked_on(c, c->first, now) && !blocked_on(c, c->second, now));
 }
 
-/* Puts one request in both dongle queues, waits, then takes BOTH dongles
-   at once. Returns 1 when they are ours, 0 if the simulation stopped. */
 int	take_dongles(t_coder *c)
 {
 	t_request	req;

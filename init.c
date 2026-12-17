@@ -6,13 +6,12 @@
 /*   By: hevieira <hevieira@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:24:07 by hevieira          #+#    #+#             */
-/*   Updated: 2026/12/09 18:13:43 by hevieira         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:28:03 by hevieira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-/* Returns the number, or -1 if s is not a positive integer <= INT_MAX. */
 static long	parse_num(char *s)
 {
 	long	n;
@@ -63,8 +62,6 @@ int	parse_args(t_sim *s, int argc, char **argv)
 	return (0);
 }
 
-/* Coder i sits between dongle i and dongle i + 1
-   (the last coder wraps around to dongle 0). */
 static void	init_coder(t_sim *s, int i)
 {
 	t_coder	*c;

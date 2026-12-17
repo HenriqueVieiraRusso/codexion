@@ -6,13 +6,12 @@
 /*   By: hevieira <hevieira@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:23:48 by hevieira          #+#    #+#             */
-/*   Updated: 2026/12/09 13:37:32 by hevieira         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:25:23 by hevieira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-/* With 1 coder there is only 1 dongle: take it and wait to burn out. */
 static void	*lonely_coder(t_coder *c)
 {
 	print_state(c, NULL, 1);
@@ -21,7 +20,6 @@ static void	*lonely_coder(t_coder *c)
 	return (NULL);
 }
 
-/* Puts both dongles back, starts their cooldown. */
 static void	release_dongles(t_coder *c)
 {
 	pthread_mutex_lock(&c->sim->lock);
@@ -33,7 +31,6 @@ static void	release_dongles(t_coder *c)
 	pthread_mutex_unlock(&c->sim->lock);
 }
 
-/* All coders wait for the same start time, so they begin together. */
 void	*coder_routine(void *arg)
 {
 	t_coder	*c;

@@ -6,7 +6,7 @@
 /*   By: hevieira <hevieira@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:24:20 by hevieira          #+#    #+#             */
-/*   Updated: 2026/12/09 13:37:15 by hevieira         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:28:29 by hevieira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,6 @@ int	is_stopped(t_sim *s)
 	return (stop);
 }
 
-/* Sleeps in small steps so it stays precise and stops quickly
-   (even smaller steps during the last millisecond). */
 void	sleep_ms(t_sim *s, long ms)
 {
 	long	end;
@@ -46,9 +44,6 @@ void	sleep_ms(t_sim *s, long ms)
 	}
 }
 
-/* Called with sim->lock held: lets it go, sleeps, takes it back.
-   Sleeps until my dongles end their cooldown (exactly on time, so no
-   delay builds up), but never more than 0.5 ms. */
 void	wait_a_bit(t_coder *c)
 {
 	struct timeval	tv;
@@ -66,9 +61,6 @@ void	wait_a_bit(t_coder *c)
 	pthread_mutex_lock(&c->sim->lock);
 }
 
-/* Prints "has taken a dongle" `dongles` times, then msg (if not NULL),
-   as one block: no other line can come in between.
-   Prints nothing once the simulation has stopped. */
 void	print_state(t_coder *c, char *msg, int dongles)
 {
 	long	time;

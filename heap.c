@@ -6,16 +6,12 @@
 /*   By: hevieira <hevieira@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 13:24:03 by hevieira          #+#    #+#             */
-/*   Updated: 2026/12/09 13:37:27 by hevieira         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:27:09 by hevieira         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-/* Returns 1 if request a must be served before request b.
-   1) smaller deadline first (edf only, it is always 0 with fifo)
-   2) then smaller ticket first = the request that arrived first
-   LIFO recode: change "a.ticket < b.ticket" to "a.ticket > b.ticket". */
 int	has_priority(t_request a, t_request b)
 {
 	if (a.deadline != b.deadline)
@@ -32,7 +28,6 @@ static void	swap_request(t_request *a, t_request *b)
 	*b = tmp;
 }
 
-/* Adds req at the end, then moves it up while it beats its parent. */
 void	heap_push(t_dongle *d, t_request req)
 {
 	int	i;
@@ -47,7 +42,6 @@ void	heap_push(t_dongle *d, t_request req)
 	}
 }
 
-/* Removes the top, puts the last one on top, moves it down. */
 void	heap_pop(t_dongle *d)
 {
 	int	i;
@@ -69,8 +63,6 @@ void	heap_pop(t_dongle *d)
 	}
 }
 
-/* Removes the request of coder id. The queue holds at most 2 requests,
-   so if it is not the top, it is the last one: just drop it. */
 void	heap_remove(t_dongle *d, int id)
 {
 	if (d->queue[0].id == id)
